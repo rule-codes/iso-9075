@@ -22,6 +22,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4122", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
     ],
     targets: [
         .target(
@@ -36,7 +37,10 @@ let package = Package(
         ),
         .target(
             name: "ISO 9075 Call-Level Interface",
-            dependencies: [.target(name: "ISO 9075 Foundation")]
+            dependencies: [
+                .target(name: "ISO 9075 Foundation"),
+                .product(name: "Cardinal", package: "cardinal"),
+            ]
         ),
         .target(
             name: "ISO 9075 Information Schema",

@@ -213,30 +213,32 @@ extension `ISO 9075 Call-Level Interface Tests` {
     }
 }
 
-@Suite struct `A diagnostic` {
-    @Test func `a state is five digits or capital letters`() {
-        #expect(ISO.`9075`.Diagnostic.State(rawValue: "23505")?.rawValue == "23505")
-        #expect(ISO.`9075`.Diagnostic.State(rawValue: "23P01")?.rawValue == "23P01")
-        #expect(ISO.`9075`.Diagnostic.State(rawValue: "2350") == nil)
-        #expect(ISO.`9075`.Diagnostic.State(rawValue: "23p01") == nil)
-        #expect(ISO.`9075`.Diagnostic.State(rawValue: "235051") == nil)
-    }
+extension `ISO 9075 Call-Level Interface Tests` {
+    @Suite struct `A diagnostic` {
+        @Test func `a state is five digits or capital letters`() {
+            #expect(ISO.`9075`.Diagnostic.State(rawValue: "23505")?.rawValue == "23505")
+            #expect(ISO.`9075`.Diagnostic.State(rawValue: "23P01")?.rawValue == "23P01")
+            #expect(ISO.`9075`.Diagnostic.State(rawValue: "2350") == nil)
+            #expect(ISO.`9075`.Diagnostic.State(rawValue: "23p01") == nil)
+            #expect(ISO.`9075`.Diagnostic.State(rawValue: "235051") == nil)
+        }
 
-    @Test func `a state's class is its first two characters`() {
-        #expect(ISO.`9075`.Diagnostic.State(rawValue: "23505")?.class == "23")
-        #expect(ISO.`9075`.Diagnostic.State.integrityConstraintViolation.class == "23")
-    }
+        @Test func `a state's class is its first two characters`() {
+            #expect(ISO.`9075`.Diagnostic.State(rawValue: "23505")?.class == "23")
+            #expect(ISO.`9075`.Diagnostic.State.integrityConstraintViolation.class == "23")
+        }
 
-    @Test func `an error reports the state of its diagnostic, and no state otherwise`() {
-        let diagnostic = ISO.`9075`.Diagnostic(state: .integrityConstraintViolation, native: 1555, message: "UNIQUE constraint failed")
-        #expect(ISO.`9075`.Error.diagnostic(diagnostic).state == .integrityConstraintViolation)
-        #expect(ISO.`9075`.Error.execution("no state").state == nil)
+        @Test func `an error reports the state of its diagnostic, and no state otherwise`() {
+            let diagnostic = ISO.`9075`.Diagnostic(state: .integrityConstraintViolation, native: 1555, message: "UNIQUE constraint failed")
+            #expect(ISO.`9075`.Error.diagnostic(diagnostic).state == .integrityConstraintViolation)
+            #expect(ISO.`9075`.Error.execution("no state").state == nil)
+        }
     }
 }
 
 /// Neither Sendable nor a value: what a body may capture, and what it may return, under `sending`.
 final class Tally {
-    var count = 0
+    var count: Cardinal = 0
 }
 
 func statements(of database: some ISO.`9075`.Database) async throws(ISO.`9075`.Error) -> Int {

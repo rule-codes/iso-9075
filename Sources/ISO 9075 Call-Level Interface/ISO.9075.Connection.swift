@@ -1,3 +1,5 @@
+public import Cardinal
+
 extension ISO.`9075` {
     /// What a body is lent: one connection, for the length of one scope.
     ///
@@ -19,6 +21,17 @@ extension ISO.`9075` {
 }
 
 extension ISO.`9075`.Connection where Self: ~Copyable, Self: ~Escapable {
+    /// The number of rows the statement changed.
+    public func execute(_ fragment: ISO.`9075`.Fragment) throws(ISO.`9075`.Error) -> Cardinal {
+        let count: Int = try execute(rendering(fragment))
+        guard let rows = UInt(exactly: count) else {
+            throw .execution("the connection reported \(count) changed rows")
+        }
+        return Cardinal(rows)
+    }
+
+    @available(*, deprecated, message: "execute(_:) returns a Cardinal; where an Int is needed, convert it with Int(exactly:)")
+    @_disfavoredOverload
     public func execute(_ fragment: ISO.`9075`.Fragment) throws(ISO.`9075`.Error) -> Int {
         try execute(rendering(fragment))
     }
