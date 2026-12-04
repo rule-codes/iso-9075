@@ -22,7 +22,7 @@ extension ISO.`9075` {
 }
 
 extension ISO.`9075`.Reader {
-    public nonisolated(nonsending) func read<Value>(
+    nonisolated(nonsending) public func read<Value>(
         _ body: sending (borrowing Connection) throws(ISO.`9075`.Error) -> sending Value
     ) async throws(ISO.`9075`.Error) -> sending Value {
         do throws(ISO.`9075`.Failure<ISO.`9075`.Error>) {
@@ -34,7 +34,7 @@ extension ISO.`9075`.Reader {
 }
 
 extension ISO.`9075`.Database {
-    public nonisolated(nonsending) func write<Value>(
+    nonisolated(nonsending) public func write<Value>(
         _ body: sending (borrowing Connection) throws(ISO.`9075`.Error) -> sending Value
     ) async throws(ISO.`9075`.Error) -> sending Value {
         do throws(ISO.`9075`.Failure<ISO.`9075`.Error>) {
@@ -44,7 +44,7 @@ extension ISO.`9075`.Database {
         }
     }
 
-    public nonisolated(nonsending) func withRollback<Value>(
+    nonisolated(nonsending) public func withRollback<Value>(
         _ body: sending (borrowing Connection) throws(ISO.`9075`.Error) -> sending Value
     ) async throws(ISO.`9075`.Error) -> sending Value {
         do throws(ISO.`9075`.Failure<ISO.`9075`.Error>) {
@@ -54,26 +54,26 @@ extension ISO.`9075`.Database {
         }
     }
 
-    public nonisolated(nonsending) func execute(_ fragment: ISO.`9075`.Fragment) async throws(ISO.`9075`.Error) -> Int {
+    nonisolated(nonsending) public func execute(_ fragment: ISO.`9075`.Fragment) async throws(ISO.`9075`.Error) -> Int {
         try await write { (connection: borrowing Connection) throws(ISO.`9075`.Error) in try connection.execute(fragment) }
     }
 }
 
-private nonisolated(nonsending) func reading<Reader: ISO.`9075`.Reader, Value, Thrown: Swift::Error>(
+nonisolated(nonsending) private func reading<Reader: ISO.`9075`.Reader, Value, Thrown: Swift::Error>(
     _ reader: Reader,
     _ body: sending (borrowing Reader.Connection) throws(Thrown) -> sending Value
 ) async throws(ISO.`9075`.Failure<Thrown>) -> sending Value {
     try await reader.read(body)
 }
 
-private nonisolated(nonsending) func writing<Database: ISO.`9075`.Database, Value, Thrown: Swift::Error>(
+nonisolated(nonsending) private func writing<Database: ISO.`9075`.Database, Value, Thrown: Swift::Error>(
     _ database: Database,
     _ body: sending (borrowing Database.Connection) throws(Thrown) -> sending Value
 ) async throws(ISO.`9075`.Failure<Thrown>) -> sending Value {
     try await database.write(body)
 }
 
-private nonisolated(nonsending) func rollingBack<Database: ISO.`9075`.Database, Value, Thrown: Swift::Error>(
+nonisolated(nonsending) private func rollingBack<Database: ISO.`9075`.Database, Value, Thrown: Swift::Error>(
     _ database: Database,
     _ body: sending (borrowing Database.Connection) throws(Thrown) -> sending Value
 ) async throws(ISO.`9075`.Failure<Thrown>) -> sending Value {
