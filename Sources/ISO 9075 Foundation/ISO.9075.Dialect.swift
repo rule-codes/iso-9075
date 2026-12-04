@@ -67,11 +67,14 @@ extension ISO.`9075`.Dialect {
             switch segment {
             case .sql(let text):
                 sql.append(text)
+
             case .identifier(let identifier):
                 sql.append(identifier.delimited)
+
             case .value(let value):
                 values.append(try value.bindable)
                 sql.append(placeholder(values.count))
+
             case .keyword(let keyword):
                 sql.append(spelling(keyword))
             }

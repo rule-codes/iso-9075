@@ -20,6 +20,7 @@ extension ISO.`9075`.Keyword {
         case .defaultPrimaryKey: "DEFAULT"
         case .unboundedLimit: "ALL"
         case .binaryLargeObject: "BLOB"
+
         case .jsonBooleanOpen, .jsonBooleanClose, .roundOpen, .roundClose, .roundOperandOpen, .roundOperandClose,
             .roundPrecisionOpen, .roundPrecisionClose:
             ""

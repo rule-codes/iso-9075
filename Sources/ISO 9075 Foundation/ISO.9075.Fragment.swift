@@ -91,6 +91,7 @@ extension ISO.`9075`.Fragment: ExpressibleByStringInterpolation {
             switch segment {
             case .sql(let sql):
                 buffer.append(sql)
+
             case .value, .identifier, .keyword:
                 if !buffer.isEmpty {
                     segments.append(.sql(buffer))
