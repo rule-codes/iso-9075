@@ -31,7 +31,7 @@ let package = Package(
                 .product(name: "ISO", package: "iso"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Time", package: "time"),
-                .product(name: "RFC 4122", package: "ietf-rfc-4122"),
+                .product(name: "IETF RFC 4122", package: "ietf-rfc-4122"),
                 .product(name: "ISO 8601", package: "iso-8601"),
             ]
         ),
