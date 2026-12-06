@@ -1,5 +1,5 @@
 import Byte
-import ISO_9075_Foundation
+import ISO_9075
 import Testing
 import Time
 
@@ -11,9 +11,9 @@ struct Numbered: ISO.`9075`.Dialect {
     func placeholder(_ offset: Int) -> String { "$\(offset)" }
 }
 
-enum `ISO 9075 Foundation Tests` {}
+enum `ISO 9075 Tests` {}
 
-extension `ISO 9075 Foundation Tests` {
+extension `ISO 9075 Tests` {
     @Suite struct `Rendering a fragment` {
         let fragment: ISO.`9075`.Fragment =
             "SELECT \(quote: "title") FROM \(ISO.`9075`.Identifier("reminders")) WHERE \(quote: "isCompleted") = \(.bool(true)) AND \(quote: "title") <> \(.text("Taxes"))"
@@ -57,7 +57,7 @@ extension `ISO 9075 Foundation Tests` {
     }
 }
 
-extension `ISO 9075 Foundation Tests` {
+extension `ISO 9075 Tests` {
     @Suite struct `Delimited identifiers and literals` {
         @Test func `a delimiter inside an identifier is doubled`() {
             #expect(ISO.`9075`.Identifier(#"the "best" table"#).delimited == #""the ""best"" table""#)
@@ -78,7 +78,7 @@ extension `ISO 9075 Foundation Tests` {
     }
 }
 
-extension `ISO 9075 Foundation Tests` {
+extension `ISO 9075 Tests` {
     @Suite struct `Timestamp literals` {
         @Test func `the epoch is midnight, the first of January 1970`() throws {
             #expect(try ISO.`9075`.Literal.timestamp(Time.Instant(secondsSinceUnixEpoch: 0)) == "1970-01-01 00:00:00.000")
@@ -127,7 +127,7 @@ extension `ISO 9075 Foundation Tests` {
     }
 }
 
-extension `ISO 9075 Foundation Tests` {
+extension `ISO 9075 Tests` {
     @Suite struct `Debug descriptions` {
         @Test func `a fragment describes itself with its values inlined`() {
             let fragment: ISO.`9075`.Fragment = "SELECT \(ISO.`9075`.Identifier("title")) WHERE \(quote: "id") = \(.int(1)) AND \(quote: "tags") = \(.array([.text("a"), .null], of: .text))"
@@ -151,7 +151,7 @@ struct Engine: ISO.`9075`.Dialect {
     var binaryLargeObject: String { "BYTEA" }
 }
 
-extension `ISO 9075 Foundation Tests` {
+extension `ISO 9075 Tests` {
     @Suite struct `Keywords` {
         let fragment: ISO.`9075`.Fragment = "VALUES (\(ISO.`9075`.Keyword.defaultPrimaryKey), \(.text("Taxes")))"
 
@@ -166,7 +166,7 @@ extension `ISO 9075 Foundation Tests` {
     }
 }
 
-extension `ISO 9075 Foundation Tests` {
+extension `ISO 9075 Tests` {
     @Suite struct `JSON booleans` {
         let fragment: ISO.`9075`.Fragment = "\(ISO.`9075`.Keyword.jsonBooleanOpen)\(quote: "isDone")\(ISO.`9075`.Keyword.jsonBooleanClose)"
 
@@ -180,7 +180,7 @@ extension `ISO 9075 Foundation Tests` {
     }
 }
 
-extension `ISO 9075 Foundation Tests` {
+extension `ISO 9075 Tests` {
     @Suite struct `Unbounded limits` {
         let fragment: ISO.`9075`.Fragment = "LIMIT \(ISO.`9075`.Keyword.unboundedLimit) OFFSET \(.int(10))"
 
@@ -195,7 +195,7 @@ extension `ISO 9075 Foundation Tests` {
     }
 }
 
-extension `ISO 9075 Foundation Tests` {
+extension `ISO 9075 Tests` {
     @Suite struct `Binary large objects` {
         let fragment: ISO.`9075`.Fragment = "CREATE TABLE \(quote: "files") (\(quote: "bytes") \(ISO.`9075`.Keyword.binaryLargeObject))"
 
@@ -209,7 +209,7 @@ extension `ISO 9075 Foundation Tests` {
     }
 }
 
-extension `ISO 9075 Foundation Tests` {
+extension `ISO 9075 Tests` {
     @Suite struct `Rounding` {
         let fragment: ISO.`9075`.Fragment =
             "\(ISO.`9075`.Keyword.roundOpen)round(\(ISO.`9075`.Keyword.roundOperandOpen)\(quote: "value")\(ISO.`9075`.Keyword.roundOperandClose), \(ISO.`9075`.Keyword.roundPrecisionOpen)\(.int(2))\(ISO.`9075`.Keyword.roundPrecisionClose))\(ISO.`9075`.Keyword.roundClose)"
@@ -224,7 +224,7 @@ extension `ISO 9075 Foundation Tests` {
     }
 }
 
-extension `ISO 9075 Foundation Tests` {
+extension `ISO 9075 Tests` {
     @Suite struct `Arrays` {
         @Test func `an array carries its element kind`() {
             #expect(ISO.`9075`.Value.array([], of: .int) != ISO.`9075`.Value.array([], of: .text))

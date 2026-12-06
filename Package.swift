@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "ISO 9075 Foundation", targets: ["ISO 9075 Foundation"]),
+        .library(name: "ISO 9075", targets: ["ISO 9075"]),
         .library(name: "ISO 9075 Call-Level Interface", targets: ["ISO 9075 Call-Level Interface"]),
         .library(name: "ISO 9075 Information Schema", targets: ["ISO 9075 Information Schema"]),
     ],
@@ -26,7 +26,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "ISO 9075 Foundation",
+            name: "ISO 9075",
             dependencies: [
                 .product(name: "ISO", package: "iso"),
                 .product(name: "Byte", package: "byte"),
@@ -38,22 +38,22 @@ let package = Package(
         .target(
             name: "ISO 9075 Call-Level Interface",
             dependencies: [
-                .target(name: "ISO 9075 Foundation"),
+                .target(name: "ISO 9075"),
                 .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
         .target(
             name: "ISO 9075 Information Schema",
-            dependencies: [.target(name: "ISO 9075 Foundation")]
+            dependencies: [.target(name: "ISO 9075")]
         ),
         .testTarget(
             name: "ISO 9075 Information Schema Tests",
             dependencies: [.target(name: "ISO 9075 Information Schema")]
         ),
         .testTarget(
-            name: "ISO 9075 Foundation Tests",
+            name: "ISO 9075 Tests",
             dependencies: [
-                .target(name: "ISO 9075 Foundation"),
+                .target(name: "ISO 9075"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Time", package: "time"),
             ]
