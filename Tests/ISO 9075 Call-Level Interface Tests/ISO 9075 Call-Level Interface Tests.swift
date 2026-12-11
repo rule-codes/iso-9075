@@ -70,12 +70,10 @@ extension `ISO 9075 Call-Level Interface Tests` {
 actor Journal: ISO.`9075`.Database {
     private(set) var committed: [String] = []
 
-    /// What one scope ran. Not Sendable: it belongs to the journal.
     final class Pending {
         var statements: [String] = []
     }
 
-    /// The journal's connection: a view of one scope's statements that cannot outlive the scope.
     struct Connection: ISO.`9075`.Connection, ~Copyable, ~Escapable {
         let dialect = Numbered()
         let pending: Pending
@@ -125,7 +123,6 @@ actor Journal: ISO.`9075`.Database {
         try await run(.rollback, body)
     }
 
-    /// On the journal: the body arrives by `sending` and its result leaves by `sending`.
     private func run<Value, Thrown: Swift.Error>(
         _ scope: Scope,
         _ body: sending (borrowing Connection) throws(Thrown) -> sending Value
@@ -236,7 +233,6 @@ extension `ISO 9075 Call-Level Interface Tests` {
     }
 }
 
-/// Neither Sendable nor a value: what a body may capture, and what it may return, under `sending`.
 final class Tally {
     var count: Cardinal = 0
 }

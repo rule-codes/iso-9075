@@ -1,10 +1,6 @@
 public import Cardinal
 
 extension ISO.`9075` {
-    /// What a body is lent: one connection, for the length of one scope.
-    ///
-    /// A conformer may be neither copyable nor escapable, and an engine's own handle should be neither: then the body
-    /// cannot keep the connection past its scope. The protocol permits that and does not require it.
     public protocol Connection: ~Copyable, ~Escapable {
         associatedtype Dialect: ISO.`9075`.Dialect
         associatedtype Row: ISO.`9075`.Row & ~Escapable
@@ -21,7 +17,6 @@ extension ISO.`9075` {
 }
 
 extension ISO.`9075`.Connection where Self: ~Copyable, Self: ~Escapable {
-    /// The number of rows the statement changed.
     public func execute(_ fragment: ISO.`9075`.Fragment) throws(ISO.`9075`.Error) -> Cardinal {
         let count: Int = try execute(rendering(fragment))
         guard let rows = UInt(exactly: count) else {

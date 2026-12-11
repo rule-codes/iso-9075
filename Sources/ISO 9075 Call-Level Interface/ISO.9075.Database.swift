@@ -35,7 +35,6 @@ extension ISO.`9075`.Database {
         }
     }
 
-    /// The number of rows the statement changed.
     nonisolated(nonsending) public func execute(_ fragment: ISO.`9075`.Fragment) async throws(ISO.`9075`.Error) -> Cardinal {
         try await write { (connection: borrowing Connection) throws(ISO.`9075`.Error) -> Cardinal in try connection.execute(fragment) }
     }
