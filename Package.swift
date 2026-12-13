@@ -16,6 +16,9 @@ let package = Package(
         .library(name: "ISO 9075 Call-Level Interface", targets: ["ISO 9075 Call-Level Interface"]),
         .library(name: "ISO 9075 Information Schema", targets: ["ISO 9075 Information Schema"]),
     ],
+    traits: [
+        .trait(name: "Interface", description: "The call-level interface of ISO 9075 Part 3: connection, row and reader")
+    ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/iso", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
