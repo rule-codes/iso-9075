@@ -30,6 +30,7 @@
         public static let connectionException = Self(standard: "08000")
         public static let unableToEstablishConnection = Self(standard: "08001")
         public static let featureNotSupported = Self(standard: "0A000")
+        public static let cardinalityViolation = Self(standard: "21000")
         public static let dataException = Self(standard: "22000")
         public static let stringDataRightTruncation = Self(standard: "22001")
         public static let numericValueOutOfRange = Self(standard: "22003")
