@@ -13,6 +13,9 @@ extension ISO.`9075` {
         var roundPrecisionOpen: String { get }
         var roundPrecisionClose: String { get }
         var binaryLargeObject: String { get }
+        var caseInsensitiveLike: String { get }
+        var caseFoldOpen: String { get }
+        var caseFoldClose: String { get }
     }
 
 }
@@ -40,6 +43,12 @@ extension ISO.`9075`.Dialect {
 
     public var binaryLargeObject: String { ISO.`9075`.Keyword.binaryLargeObject.standard }
 
+    public var caseInsensitiveLike: String { ISO.`9075`.Keyword.caseInsensitiveLike.standard }
+
+    public var caseFoldOpen: String { ISO.`9075`.Keyword.caseFoldOpen.standard }
+
+    public var caseFoldClose: String { ISO.`9075`.Keyword.caseFoldClose.standard }
+
     public func spelling(_ keyword: ISO.`9075`.Keyword) -> String {
         switch keyword {
         case .defaultPrimaryKey: defaultPrimaryKey
@@ -53,6 +62,9 @@ extension ISO.`9075`.Dialect {
         case .roundPrecisionOpen: roundPrecisionOpen
         case .roundPrecisionClose: roundPrecisionClose
         case .binaryLargeObject: binaryLargeObject
+        case .caseInsensitiveLike: caseInsensitiveLike
+        case .caseFoldOpen: caseFoldOpen
+        case .caseFoldClose: caseFoldClose
         }
     }
 

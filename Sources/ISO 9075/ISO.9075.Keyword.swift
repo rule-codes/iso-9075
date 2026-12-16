@@ -11,6 +11,9 @@ extension ISO.`9075` {
         case roundPrecisionOpen
         case roundPrecisionClose
         case binaryLargeObject
+        case caseInsensitiveLike
+        case caseFoldOpen
+        case caseFoldClose
     }
 }
 
@@ -20,6 +23,9 @@ extension ISO.`9075`.Keyword {
         case .defaultPrimaryKey: "DEFAULT"
         case .unboundedLimit: "ALL"
         case .binaryLargeObject: "BLOB"
+        case .caseInsensitiveLike: "LIKE"
+        case .caseFoldOpen: "LOWER("
+        case .caseFoldClose: ")"
 
         case .jsonBooleanOpen, .jsonBooleanClose, .roundOpen, .roundClose, .roundOperandOpen, .roundOperandClose,
             .roundPrecisionOpen, .roundPrecisionClose:
