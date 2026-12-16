@@ -12,6 +12,18 @@
             nonisolated(nonsending) func withRollback<Value, Thrown: Swift::Error>(
                 _ body: sending (borrowing Connection) throws(Thrown) -> sending Value
             ) async throws(ISO.`9075`.Failure<Thrown>) -> sending Value
+
+            nonisolated(nonsending) func alter<Value, Thrown: Swift::Error>(
+                _ body: sending (borrowing Connection) throws(Thrown) -> sending Value
+            ) async throws(ISO.`9075`.Failure<Thrown>) -> sending Value
+        }
+    }
+
+    extension ISO.`9075`.Database {
+        nonisolated(nonsending) public func alter<Value, Thrown: Swift::Error>(
+            _ body: sending (borrowing Connection) throws(Thrown) -> sending Value
+        ) async throws(ISO.`9075`.Failure<Thrown>) -> sending Value {
+            try await writing(self, body)
         }
     }
 
