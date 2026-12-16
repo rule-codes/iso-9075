@@ -14,6 +14,20 @@
                 _ statement: Rendering,
                 decode: (Row) throws(ISO.`9075`.Error) -> Value
             ) throws(ISO.`9075`.Error) -> [Value]
+
+            func fetchOne<Value>(
+                _ statement: Rendering,
+                decode: (Row) throws(ISO.`9075`.Error) -> Value
+            ) throws(ISO.`9075`.Error) -> Value?
+        }
+    }
+
+    extension ISO.`9075`.Connection where Self: ~Copyable, Self: ~Escapable {
+        public func fetchOne<Value>(
+            _ statement: ISO.`9075`.Rendering,
+            decode: (Row) throws(ISO.`9075`.Error) -> Value
+        ) throws(ISO.`9075`.Error) -> Value? {
+            try fetchAll(statement, decode: decode).first
         }
     }
 
@@ -51,7 +65,7 @@
             _ fragment: ISO.`9075`.Fragment,
             decode: (Row) throws(ISO.`9075`.Error) -> Value
         ) throws(ISO.`9075`.Error) -> Value? {
-            try fetchAll(fragment, decode: decode).first
+            try fetchOne(rendering(fragment), decode: decode)
         }
     }
 #endif

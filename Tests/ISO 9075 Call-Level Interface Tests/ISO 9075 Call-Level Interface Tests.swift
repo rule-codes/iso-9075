@@ -35,6 +35,29 @@
         }
     }
 
+    struct Stepping: ISO.`9075`.Connection {
+        let dialect = Numbered()
+        let rows: [Row]
+
+        func execute(_ statement: ISO.`9075`.Rendering) throws(ISO.`9075`.Error) -> Int {
+            statement.values.count
+        }
+
+        func fetchAll<Value>(
+            _ statement: ISO.`9075`.Rendering,
+            decode: (Row) throws(ISO.`9075`.Error) -> Value
+        ) throws(ISO.`9075`.Error) -> [Value] {
+            throw .execution("every row was read for one")
+        }
+
+        func fetchOne<Value>(
+            _ statement: ISO.`9075`.Rendering,
+            decode: (Row) throws(ISO.`9075`.Error) -> Value
+        ) throws(ISO.`9075`.Error) -> Value? {
+            try rows.first.map { row throws(ISO.`9075`.Error) in try decode(row) }
+        }
+    }
+
     enum `ISO 9075 Call-Level Interface Tests` {}
 
     extension `ISO 9075 Call-Level Interface Tests` {
@@ -51,6 +74,11 @@
             }
 
             @Test func `fetching one returns the first row`() throws {
+                #expect(try connection.fetchOne(fragment) { row throws(ISO.`9075`.Error) in try row.value(at: 0) } == .text("Groceries"))
+            }
+
+            @Test func `fetching one goes through the connection's own fetchOne`() throws {
+                let connection = Stepping(rows: connection.rows)
                 #expect(try connection.fetchOne(fragment) { row throws(ISO.`9075`.Error) in try row.value(at: 0) } == .text("Groceries"))
             }
 
