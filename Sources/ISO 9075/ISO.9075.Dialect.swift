@@ -16,6 +16,7 @@ extension ISO.`9075` {
         var caseInsensitiveLike: String { get }
         var caseFoldOpen: String { get }
         var caseFoldClose: String { get }
+        var identity: String { get }
     }
 
 }
@@ -49,6 +50,8 @@ extension ISO.`9075`.Dialect {
 
     public var caseFoldClose: String { ISO.`9075`.Keyword.caseFoldClose.standard }
 
+    public var identity: String { ISO.`9075`.Keyword.identity.standard }
+
     public func spelling(_ keyword: ISO.`9075`.Keyword) -> String {
         switch keyword {
         case .defaultPrimaryKey: defaultPrimaryKey
@@ -65,6 +68,7 @@ extension ISO.`9075`.Dialect {
         case .caseInsensitiveLike: caseInsensitiveLike
         case .caseFoldOpen: caseFoldOpen
         case .caseFoldClose: caseFoldClose
+        case .identity: identity
         }
     }
 
