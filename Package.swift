@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "ISO 9075", targets: ["ISO 9075"]),
         .library(name: "ISO 9075 Call-Level Interface", targets: ["ISO 9075 Call-Level Interface"]),
         .library(name: "ISO 9075 Information Schema", targets: ["ISO 9075 Information Schema"]),
+        .library(name: "ISO 9075 Test Support", targets: ["ISO 9075 Test Support"]),
     ],
     traits: [
         .trait(name: "Interface", description: "The call-level interface of ISO 9075 Part 3: connection, row and reader")
@@ -42,12 +43,17 @@ let package = Package(
             name: "ISO 9075 Call-Level Interface",
             dependencies: [
                 .target(name: "ISO 9075"),
-                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Interface"])),
             ]
         ),
         .target(
             name: "ISO 9075 Information Schema",
             dependencies: [.target(name: "ISO 9075")]
+        ),
+        .target(
+            name: "ISO 9075 Test Support",
+            dependencies: [.target(name: "ISO 9075 Information Schema")],
+            path: "Tests/Support"
         ),
         .testTarget(
             name: "ISO 9075 Information Schema Tests",
