@@ -17,6 +17,11 @@ extension ISO.`9075` {
         var caseFoldOpen: String { get }
         var caseFoldClose: String { get }
         var identity: String { get }
+        var dayStartOpen: String { get }
+        var dayStartClose: String { get }
+        var dayAddOpen: String { get }
+        var dayAddSeparator: String { get }
+        var dayAddClose: String { get }
     }
 
 }
@@ -52,6 +57,16 @@ extension ISO.`9075`.Dialect {
 
     public var identity: String { ISO.`9075`.Keyword.identity.standard }
 
+    public var dayStartOpen: String { ISO.`9075`.Keyword.dayStartOpen.standard }
+
+    public var dayStartClose: String { ISO.`9075`.Keyword.dayStartClose.standard }
+
+    public var dayAddOpen: String { ISO.`9075`.Keyword.dayAddOpen.standard }
+
+    public var dayAddSeparator: String { ISO.`9075`.Keyword.dayAddSeparator.standard }
+
+    public var dayAddClose: String { ISO.`9075`.Keyword.dayAddClose.standard }
+
     public func spelling(_ keyword: ISO.`9075`.Keyword) -> String {
         switch keyword {
         case .defaultPrimaryKey: defaultPrimaryKey
@@ -69,6 +84,11 @@ extension ISO.`9075`.Dialect {
         case .caseFoldOpen: caseFoldOpen
         case .caseFoldClose: caseFoldClose
         case .identity: identity
+        case .dayStartOpen: dayStartOpen
+        case .dayStartClose: dayStartClose
+        case .dayAddOpen: dayAddOpen
+        case .dayAddSeparator: dayAddSeparator
+        case .dayAddClose: dayAddClose
         }
     }
 
