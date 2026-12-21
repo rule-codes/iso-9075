@@ -12,7 +12,7 @@ extension ISO.`9075`.Literal {
         do throws(ISO.`8601`.DateTime.Error) {
             dateTime = try ISO.`8601`.DateTime(instant)
         } catch {
-            throw ISO.`9075`.Value.Failure(error)
+            throw ISO.`9075`.Value.Failure("the instant is out of the range of an ISO 8601 date and time")
         }
         return padded(dateTime.date.year, 4) + "-" + padded(dateTime.date.month, 2) + "-"
             + padded(dateTime.date.day, 2) + " " + padded(dateTime.hour, 2) + ":"
@@ -39,7 +39,7 @@ extension ISO.`9075`.Literal {
         do throws(ISO.`8601`.CalendarDate.Error) {
             days = try ISO.`8601`.CalendarDate(year: values[0], month: values[1], day: values[2]).daysSinceUnixEpoch
         } catch {
-            throw ISO.`9075`.Value.Failure(error)
+            throw ISO.`9075`.Value.Failure("\(text) is not a calendar date")
         }
         let (daySeconds, dayOverflow) = Int64(days).multipliedReportingOverflow(by: 86_400)
         let (seconds, secondOverflow) = daySeconds.addingReportingOverflow(Int64(values[3] * 3_600 + values[4] * 60 + values[5]))
@@ -62,7 +62,7 @@ extension ISO.`9075`.Literal {
 
 extension ISO.`9075`.Literal {
     public static func character(_ text: String) -> String {
-        "'" + text.replacing("'", with: "''") + "'"
+        ISO.`9075`.quoted(text, by: "'")
     }
 
     public static func binary(_ bytes: [Byte]) -> String {

@@ -9,9 +9,13 @@ extension ISO.`9075`.Value {
         public init(_ description: String) {
             self.description = description
         }
-
-        public init(_ error: some Swift.Error) {
-            self.description = String(describing: error)
-        }
     }
 }
+
+#if !hasFeature(Embedded)
+    extension ISO.`9075`.Value.Failure {
+        public init(_ error: some Swift.Error) {
+            self.init(String(describing: error))
+        }
+    }
+#endif
