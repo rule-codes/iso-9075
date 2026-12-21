@@ -3,16 +3,16 @@
     import Testing
 
     struct Numbered: ISO.`9075`.Dialect {
-        func placeholder(_ offset: Int) -> String { "$\(offset)" }
+        func placeholder(_ position: Ordinal) -> String { "$\(position)" }
     }
 
     struct Row: ISO.`9075`.Row {
         let columns: [String]
         let values: [ISO.`9075`.Value]
 
-        func value(at index: Int) throws(ISO.`9075`.Error) -> ISO.`9075`.Value {
-            guard values.indices.contains(index) else { throw .decoding("no column \(index)") }
-            return values[index]
+        func value(at index: Ordinal) throws(ISO.`9075`.Error) -> ISO.`9075`.Value {
+            guard let position = Int(exactly: index), values.indices.contains(position) else { throw .decoding("no column \(index)") }
+            return values[position]
         }
     }
 
@@ -20,8 +20,8 @@
         let dialect = Numbered()
         let rows: [Row]
 
-        func execute(_ statement: ISO.`9075`.Rendering) throws(ISO.`9075`.Error) -> Int {
-            statement.values.count
+        func execute(_ statement: ISO.`9075`.Rendering) throws(ISO.`9075`.Error) -> Cardinal {
+            Cardinal(UInt(statement.values.count))
         }
 
         func fetchAll<Value>(
@@ -39,8 +39,8 @@
         let dialect = Numbered()
         let rows: [Row]
 
-        func execute(_ statement: ISO.`9075`.Rendering) throws(ISO.`9075`.Error) -> Int {
-            statement.values.count
+        func execute(_ statement: ISO.`9075`.Rendering) throws(ISO.`9075`.Error) -> Cardinal {
+            Cardinal(UInt(statement.values.count))
         }
 
         func fetchAll<Value>(
@@ -112,7 +112,7 @@
                 self.pending = copy pending
             }
 
-            func execute(_ statement: ISO.`9075`.Rendering) throws(ISO.`9075`.Error) -> Int {
+            func execute(_ statement: ISO.`9075`.Rendering) throws(ISO.`9075`.Error) -> Cardinal {
                 pending.statements.append(statement.sql)
                 return 1
             }

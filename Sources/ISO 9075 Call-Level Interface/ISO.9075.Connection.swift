@@ -8,7 +8,7 @@
 
             var dialect: Dialect { get }
 
-            func execute(_ statement: Rendering) throws(ISO.`9075`.Error) -> Int
+            func execute(_ statement: Rendering) throws(ISO.`9075`.Error) -> Cardinal
 
             func fetchAll<Value>(
                 _ statement: Rendering,
@@ -33,16 +33,6 @@
 
     extension ISO.`9075`.Connection where Self: ~Copyable, Self: ~Escapable {
         public func execute(_ fragment: ISO.`9075`.Fragment) throws(ISO.`9075`.Error) -> Cardinal {
-            let count: Int = try execute(rendering(fragment))
-            guard let rows = UInt(exactly: count) else {
-                throw .execution("the connection reported \(count) changed rows")
-            }
-            return Cardinal(rows)
-        }
-
-        @available(*, deprecated, message: "execute(_:) returns a Cardinal; where an Int is needed, convert it with Int(exactly:)")
-        @_disfavoredOverload
-        public func execute(_ fragment: ISO.`9075`.Fragment) throws(ISO.`9075`.Error) -> Int {
             try execute(rendering(fragment))
         }
 

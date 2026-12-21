@@ -51,12 +51,6 @@
         nonisolated(nonsending) public func execute(_ fragment: ISO.`9075`.Fragment) async throws(ISO.`9075`.Error) -> Cardinal {
             try await write { (connection: borrowing Connection) throws(ISO.`9075`.Error) -> Cardinal in try connection.execute(fragment) }
         }
-
-        @available(*, deprecated, message: "execute(_:) returns a Cardinal; where an Int is needed, convert it with Int(exactly:)")
-        @_disfavoredOverload
-        nonisolated(nonsending) public func execute(_ fragment: ISO.`9075`.Fragment) async throws(ISO.`9075`.Error) -> Int {
-            try await write { (connection: borrowing Connection) throws(ISO.`9075`.Error) -> Int in try connection.execute(fragment) }
-        }
     }
 
     nonisolated(nonsending) private func writing<Database: ISO.`9075`.Database, Value, Thrown: Swift::Error>(

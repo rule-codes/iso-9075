@@ -4,11 +4,11 @@ import Testing
 import Time
 
 struct Positional: ISO.`9075`.Dialect {
-    func placeholder(_ offset: Int) -> String { "?" }
+    func placeholder(_ position: Ordinal) -> String { "?" }
 }
 
 struct Numbered: ISO.`9075`.Dialect {
-    func placeholder(_ offset: Int) -> String { "$\(offset)" }
+    func placeholder(_ position: Ordinal) -> String { "$\(position)" }
 }
 
 enum `ISO 9075 Tests` {}
@@ -137,7 +137,7 @@ extension `ISO 9075 Tests` {
 }
 
 struct Engine: ISO.`9075`.Dialect {
-    func placeholder(_ offset: Int) -> String { "?" }
+    func placeholder(_ position: Ordinal) -> String { "?" }
     var defaultPrimaryKey: String { "NULL" }
     var jsonBooleanOpen: String { "json(CASE " }
     var jsonBooleanClose: String { " WHEN 0 THEN 'false' WHEN 1 THEN 'true' END)" }

@@ -1,6 +1,6 @@
 extension ISO.`9075` {
     public protocol Dialect: Sendable {
-        func placeholder(_ offset: Int) -> String
+        func placeholder(_ position: Ordinal) -> String
         func literal(_ value: Value) throws(Value.Failure) -> String
         var defaultPrimaryKey: String { get }
         var jsonBooleanOpen: String { get }
@@ -89,7 +89,7 @@ extension ISO.`9075`.Dialect {
 
             case .value(let value):
                 values.append(try value.bindable)
-                sql.append(placeholder(values.count))
+                sql.append(placeholder(Ordinal(UInt(values.count))))
 
             case .keyword(let keyword):
                 sql.append(spelling(keyword))
