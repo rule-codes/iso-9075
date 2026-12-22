@@ -228,7 +228,7 @@
                 #expect(await journal.committed.isEmpty)
             }
 
-            @Test func `altering a database that has no scope of its own for it is a write`() async throws {
+            @Test(.timeLimit(.minutes(1))) func `altering a database that has no scope of its own for it is a write`() async throws {
                 let journal = Journal()
                 try await journal.alter { connection throws(ISO.`9075`.Error) in
                     _ = try connection.execute("DROP TABLE \"a\"")
