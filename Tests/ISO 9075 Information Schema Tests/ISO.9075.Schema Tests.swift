@@ -22,4 +22,20 @@ import Testing
         ])
         #expect(schema.description == "TABLE \"apps\"\n  \"id\" TEXT NOT NULL\n  \"note\" TEXT\n  \"odd\"\"name\" UNKNOWN\n")
     }
+
+    @Test func `tables are printed one after another, and no table is one empty line`() {
+        let tables = ["b", "a"].map { ISO.`9075`.Schema.Table(name: $0, columns: []) }
+        #expect(ISO.`9075`.Schema(tables: tables).description == "TABLE \"a\"\nTABLE \"b\"\n")
+        #expect(ISO.`9075`.Schema(tables: []).description == "\n")
+    }
+
+    @Test(
+        arguments: [
+            (.bool, "BOOL"), (.int, "INT"), (.double, "DOUBLE"), (.text, "TEXT"), (.blob, "BLOB"), (.timestamp, "TIMESTAMP"),
+            (.uuid, "UUID"), (.decimal, "DECIMAL"), (.json, "JSON"), (nil, "UNKNOWN"),
+        ] as [(ISO.`9075`.Value.Kind?, String)]
+    )
+    func `a column prints the name of its kind`(_ kind: ISO.`9075`.Value.Kind?, _ text: String) {
+        #expect(ISO.`9075`.Schema.Column(name: "c", kind: kind, nullable: true).description == "\"c\" \(text)")
+    }
 }

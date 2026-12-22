@@ -10,6 +10,13 @@ extension ISO.`9075` {
 
 extension ISO.`9075`.Schema: CustomStringConvertible {
     public var description: String {
-        tables.map(\.description).joined(separator: "\n") + "\n"
+        var text = ""
+        text.reserveCapacity(tables.reduce(1) { $0 + $1.capacity + 1 })
+        for table in tables {
+            if !text.isEmpty { text += "\n" }
+            table.write(into: &text)
+        }
+        text += "\n"
+        return text
     }
 }

@@ -12,6 +12,27 @@ extension ISO.`9075`.Schema {
 
 extension ISO.`9075`.Schema.Table: CustomStringConvertible {
     public var description: String {
-        (["TABLE \(ISO.`9075`.Identifier(name).delimited)"] + columns.map { "  \($0)" }).joined(separator: "\n")
+        var text = ""
+        text.reserveCapacity(capacity)
+        write(into: &text)
+        return text
+    }
+}
+
+extension ISO.`9075`.Schema.Table {
+    private static let head = "TABLE "
+    private static let indent = "\n  "
+
+    var capacity: Int {
+        columns.reduce(Self.head.utf8.count + name.utf8.count + 2) { $0 + Self.indent.utf8.count + $1.capacity }
+    }
+
+    func write(into text: inout String) {
+        text += Self.head
+        ISO.`9075`.write(name, quotedBy: "\"", into: &text)
+        for column in columns {
+            text += Self.indent
+            column.write(into: &text)
+        }
     }
 }

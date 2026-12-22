@@ -14,10 +14,22 @@ extension ISO.`9075`.Literal {
         } catch {
             throw ISO.`9075`.Value.Failure("the instant is out of the range of an ISO 8601 date and time")
         }
-        return padded(dateTime.date.year, 4) + "-" + padded(dateTime.date.month, 2) + "-"
-            + padded(dateTime.date.day, 2) + " " + padded(dateTime.hour, 2) + ":"
-            + padded(dateTime.minute, 2) + ":" + padded(dateTime.second, 2) + "."
-            + padded(dateTime.nanoseconds / 1_000_000, 3)
+        var text = ""
+        text.reserveCapacity(24)
+        pad(dateTime.date.year, 4, into: &text)
+        text += "-"
+        pad(dateTime.date.month, 2, into: &text)
+        text += "-"
+        pad(dateTime.date.day, 2, into: &text)
+        text += " "
+        pad(dateTime.hour, 2, into: &text)
+        text += ":"
+        pad(dateTime.minute, 2, into: &text)
+        text += ":"
+        pad(dateTime.second, 2, into: &text)
+        text += "."
+        pad(dateTime.nanoseconds / 1_000_000, 3, into: &text)
+        return text
     }
 
     public static func instant(_ text: some StringProtocol) throws(ISO.`9075`.Value.Failure) -> Time.Instant {
@@ -57,9 +69,12 @@ extension ISO.`9075`.Literal {
         return Time.Instant(_unchecked: (), secondsSinceUnixEpoch: seconds, nanosecondFraction: fraction)
     }
 
-    private static func padded(_ value: some BinaryInteger, _ width: Int) -> String {
+    private static func pad(_ value: some BinaryInteger, _ width: Int, into text: inout String) {
         let digits = String(value)
-        return String(repeating: "0", count: max(0, width - digits.count)) + digits
+        for _ in 0..<max(0, width - digits.utf8.count) {
+            text += "0"
+        }
+        text += digits
     }
 }
 
