@@ -5,6 +5,12 @@ extension ISO.`9075` {
         public init(tables: [Table]) {
             self.tables = tables.sorted { $0.name.utf8.lexicographicallyPrecedes($1.name.utf8) }
         }
+
+        public init(columns: some Swift.Sequence<(table: String, column: Column)>) {
+            var tables: [String: [Column]] = [:]
+            for (table, column) in columns { tables[table, default: []].append(column) }
+            self.init(tables: tables.map { Table(name: $0.key, columns: $0.value) })
+        }
     }
 }
 

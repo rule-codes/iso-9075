@@ -9,6 +9,18 @@ import Testing
         #expect(ISO.`9075`.Schema(tables: [a, b]).tables.map(\.name) == ["a", "b"])
     }
 
+    @Test func `rows of columns gather into their tables, each in the order of its rows`() {
+        let z = ISO.`9075`.Schema.Column(name: "z", kind: .int, nullable: false)
+        let a = ISO.`9075`.Schema.Column(name: "a", kind: .text, nullable: true)
+        let schema = ISO.`9075`.Schema(columns: [(table: "b", column: z), (table: "a", column: a), (table: "b", column: a)])
+        #expect(
+            schema
+                == ISO.`9075`.Schema(tables: [
+                    ISO.`9075`.Schema.Table(name: "a", columns: [a]), ISO.`9075`.Schema.Table(name: "b", columns: [z, a]),
+                ])
+        )
+    }
+
     @Test func `a schema prints a line per table and an indented line per column`() {
         let schema = ISO.`9075`.Schema(tables: [
             ISO.`9075`.Schema.Table(

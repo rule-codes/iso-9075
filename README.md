@@ -66,3 +66,4 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ISO.9075.Schema` (struct)
 - `ISO.9075.Schema.Column` (struct)
 - `ISO.9075.Schema.Table` (struct)
+- `ISO.9075.Transaction` (enum)
