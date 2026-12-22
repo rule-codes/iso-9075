@@ -67,3 +67,7 @@ extension ISO.`9075`.Fragment.StringInterpolation {
         }
     }
 }
+
+extension ISO.`9075`.Fragment.StringInterpolation: Swift.Sendable {}
+extension ISO.`9075`.Fragment.StringInterpolation: Swift.Equatable {}
+extension ISO.`9075`.Fragment.StringInterpolation: Swift.Hashable {}

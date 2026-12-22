@@ -228,6 +228,18 @@
                 #expect(await journal.committed.isEmpty)
             }
 
+            @Test func `altering a database that has no scope of its own for it is a write`() async throws {
+                let journal = Journal()
+                try await journal.alter { connection throws(ISO.`9075`.Error) in
+                    _ = try connection.execute("DROP TABLE \"a\"")
+                }
+                #expect(await journal.committed == [#"DROP TABLE "a""#])
+                await #expect(throws: ISO.`9075`.Failure<Refusal>.body(Refusal())) {
+                    try await journal.alter { _ throws(Refusal) in throw Refusal() }
+                }
+                #expect(await journal.committed.count == 1)
+            }
+
             @Test(.timeLimit(.minutes(1))) func `a read scope sees committed statements`() async throws {
                 let journal = Journal()
                 _ = try await journal.execute("DELETE FROM \"a\"")
@@ -252,6 +264,12 @@
             @Test func `a state's class is its first two characters`() {
                 #expect(ISO.`9075`.Diagnostic.State(rawValue: "23505")?.class == "23")
                 #expect(ISO.`9075`.Diagnostic.State.integrityConstraintViolation.class == "23")
+            }
+
+            @Test func `a diagnostic describes its state, the engine's own code when it has one, and its message`() {
+                let state = ISO.`9075`.Diagnostic.State.integrityConstraintViolation
+                #expect(ISO.`9075`.Diagnostic(state: state, native: 1555, message: "not unique").description == "SQLSTATE 23000 (1555): not unique")
+                #expect(ISO.`9075`.Diagnostic(state: state, message: "not unique").description == "SQLSTATE 23000: not unique")
             }
 
             @Test func `an error reports the state of its diagnostic, and no state otherwise`() {

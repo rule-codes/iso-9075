@@ -260,3 +260,83 @@ extension `ISO 9075 Tests` {
         }
     }
 }
+
+extension `ISO 9075 Tests` {
+    @Suite struct `Composing fragments` {
+        let condition: ISO.`9075`.Fragment = "\(quote: "id") = \(.int(1))"
+
+        @Test func `raw text is written as it is, and quoted text as a character literal`() throws {
+            let fragment: ISO.`9075`.Fragment = "SELECT \(raw: "count(*)"), \(raw: 3), \(text: "it's")"
+            #expect(try Positional().render(fragment) == ISO.`9075`.Rendering(sql: "SELECT count(*), 3, 'it''s'", values: []))
+        }
+
+        @Test func `a fragment inside a fragment keeps its values bound, in order`() throws {
+            let fragment: ISO.`9075`.Fragment = "SELECT \(.text("a")) WHERE \(condition) AND \(condition)"
+            #expect(
+                try Numbered().render(fragment)
+                    == ISO.`9075`.Rendering(sql: #"SELECT $1 WHERE "id" = $2 AND "id" = $3"#, values: [.text("a"), .int(1), .int(1)])
+            )
+        }
+
+        @Test func `adding two fragments renders one after the other`() throws {
+            var fragment = ISO.`9075`.Fragment(quote: "a") + " WHERE "
+            fragment += condition
+            #expect(try Positional().render(fragment) == ISO.`9075`.Rendering(sql: #""a" WHERE "id" = ?"#, values: [.int(1)]))
+        }
+
+        @Test func `a fragment is empty when it has no text, value, identifier or keyword`() {
+            #expect(ISO.`9075`.Fragment().isEmpty)
+            #expect((ISO.`9075`.Fragment("") + "").isEmpty)
+            #expect(!condition.isEmpty)
+            #expect(!ISO.`9075`.Fragment(segments: [.value(.null)]).isEmpty)
+            #expect([ISO.`9075`.Fragment]().joined(separator: ", ").isEmpty)
+        }
+    }
+}
+
+extension `ISO 9075 Tests` {
+    @Suite struct `Standard spellings` {
+        @Test(
+            arguments: [
+                ("\(ISO.`9075`.Keyword.jsonBooleanOpen)a\(ISO.`9075`.Keyword.jsonBooleanClose)", "a"),
+                ("a \(ISO.`9075`.Keyword.caseInsensitiveLike) b", "a LIKE b"),
+                ("\(ISO.`9075`.Keyword.caseFoldOpen)a\(ISO.`9075`.Keyword.caseFoldClose)", "LOWER(a)"),
+                ("\(ISO.`9075`.Keyword.dayStartOpen)a\(ISO.`9075`.Keyword.dayStartClose)", "CAST(CAST(a AS DATE) AS TIMESTAMP)"),
+                (
+                    "\(ISO.`9075`.Keyword.dayAddOpen)a\(ISO.`9075`.Keyword.dayAddSeparator)7\(ISO.`9075`.Keyword.dayAddClose)",
+                    "(a + 7 * INTERVAL '1' DAY)"
+                ),
+            ] as [(ISO.`9075`.Fragment, String)]
+        )
+        func `a dialect that spells nothing of its own writes the standard's expression`(_ fragment: ISO.`9075`.Fragment, _ sql: String) throws {
+            #expect(try Positional().render(fragment).sql == sql)
+        }
+    }
+}
+
+extension `ISO 9075 Tests` {
+    @Suite struct `Values as literals` {
+        @Test(
+            arguments: [
+                (.null, "NULL"),
+                (.bool(false), "FALSE"),
+                (.int(-7), "-7"),
+                (.double(1.5), "1.5"),
+                (.decimal("12.50"), "12.50"),
+                (.text("it's"), "'it''s'"),
+                (.blob([Byte(0xAB)]), "X'AB'"),
+                (.json([Byte](utf8: #"{"a":"it's"}"#)), #"'{"a":"it''s"}'"#),
+                (.timestamp(Time.Instant(secondsSinceUnixEpoch: 0)), "TIMESTAMP '1970-01-01 00:00:00.000'"),
+                (.array([.int(1), .bool(true)], of: .int), "ARRAY[1, TRUE]"),
+            ] as [(ISO.`9075`.Value, String)]
+        )
+        func `each kind of value has its standard literal`(_ value: ISO.`9075`.Value, _ literal: String) throws {
+            #expect(try value.literal == literal)
+        }
+
+        @Test func `a failure made from an error says what the error says`() {
+            struct Refusal: Swift.Error, CustomStringConvertible { let description = "no such encoding" }
+            #expect(ISO.`9075`.Value.Failure(Refusal()).description == "no such encoding")
+        }
+    }
+}

@@ -3,7 +3,7 @@ import IETF_RFC_4122
 import Time
 
 extension ISO.`9075`.Value {
-    public struct Failure: Hashable, Sendable, Swift.Error {
+    public struct Failure: Hashable, Swift.Error {
         public let description: String
 
         public init(_ description: String) {

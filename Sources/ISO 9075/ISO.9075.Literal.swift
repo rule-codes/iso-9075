@@ -46,12 +46,15 @@ extension ISO.`9075`.Literal {
         guard !dayOverflow, !secondOverflow else {
             throw ISO.`9075`.Value.Failure("\(text) is out of range")
         }
-        let fraction = fields.count == 7 ? String(fields[6].prefix(9)) : ""
-        return Time.Instant(
-            _unchecked: (),
-            secondsSinceUnixEpoch: seconds,
-            nanosecondFraction: Int32(fraction + String(repeating: "0", count: 9 - fraction.count)) ?? 0
-        )
+        var fraction: Int32 = 0
+        var place: Int32 = 100_000_000
+        if fields.count == 7 {
+            for digit in fields[6].utf8.prefix(9) {
+                fraction += Int32(digit - 0x30) * place
+                place /= 10
+            }
+        }
+        return Time.Instant(_unchecked: (), secondsSinceUnixEpoch: seconds, nanosecondFraction: fraction)
     }
 
     private static func padded(_ value: some BinaryInteger, _ width: Int) -> String {
