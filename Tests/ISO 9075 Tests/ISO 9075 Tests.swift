@@ -149,6 +149,7 @@ struct Engine: ISO.`9075`.Dialect {
     var roundPrecisionOpen: String { "CAST(" }
     var roundPrecisionClose: String { " AS INTEGER)" }
     var binaryLargeObject: String { "BYTEA" }
+    var hold: String { "" }
 }
 
 extension `ISO 9075 Tests` {
@@ -191,6 +192,21 @@ extension `ISO 9075 Tests` {
 
         @Test func `a dialect spells its own unbounded limit`() throws {
             #expect(try Engine().render(fragment).sql == "LIMIT -1 OFFSET ?")
+        }
+    }
+}
+
+extension `ISO 9075 Tests` {
+    @Suite struct `Held rows` {
+        let fragment: ISO.`9075`.Fragment = "SELECT \(quote: "id") FROM \(quote: "accounts")\(ISO.`9075`.Keyword.hold)"
+
+        @Test func `the standard holds the rows of a select FOR UPDATE`() throws {
+            #expect(try Positional().render(fragment).sql == #"SELECT "id" FROM "accounts" FOR UPDATE"#)
+            #expect(fragment.debugDescription == #"SELECT "id" FROM "accounts" FOR UPDATE"#)
+        }
+
+        @Test func `a dialect whose write transaction holds every row spells nothing`() throws {
+            #expect(try Engine().render(fragment).sql == #"SELECT "id" FROM "accounts""#)
         }
     }
 }

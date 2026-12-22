@@ -20,6 +20,7 @@ extension ISO.`9075` {
         case dayAddOpen
         case dayAddSeparator
         case dayAddClose
+        case hold
     }
 }
 
@@ -38,6 +39,7 @@ extension ISO.`9075`.Keyword {
         case .dayAddOpen: "("
         case .dayAddSeparator: " + "
         case .dayAddClose: " * INTERVAL '1' DAY)"
+        case .hold: " FOR UPDATE"
 
         case .jsonBooleanOpen, .jsonBooleanClose, .roundOpen, .roundClose, .roundOperandOpen, .roundOperandClose,
             .roundPrecisionOpen, .roundPrecisionClose:

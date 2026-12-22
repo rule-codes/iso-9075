@@ -22,6 +22,7 @@ extension ISO.`9075` {
         var dayAddOpen: String { get }
         var dayAddSeparator: String { get }
         var dayAddClose: String { get }
+        var hold: String { get }
     }
 
 }
@@ -67,6 +68,8 @@ extension ISO.`9075`.Dialect {
 
     public var dayAddClose: String { ISO.`9075`.Keyword.dayAddClose.standard }
 
+    public var hold: String { ISO.`9075`.Keyword.hold.standard }
+
     public func spelling(_ keyword: ISO.`9075`.Keyword) -> String {
         switch keyword {
         case .defaultPrimaryKey: defaultPrimaryKey
@@ -89,6 +92,7 @@ extension ISO.`9075`.Dialect {
         case .dayAddOpen: dayAddOpen
         case .dayAddSeparator: dayAddSeparator
         case .dayAddClose: dayAddClose
+        case .hold: hold
         }
     }
 
