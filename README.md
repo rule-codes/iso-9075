@@ -10,7 +10,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/iso-9075", branch: "main")`
 - `.product(name: "ISO 9075", package: "iso-9075")`
-- `.product(name: "ISO 9075 Call-Level Interface", package: "iso-9075")`
+- `.product(name: "ISO 9075 Call-Level Interface", package: "iso-9075")`, which needs `traits: ["Interface"]` on the `.package` line
 - `.product(name: "ISO 9075 Information Schema", package: "iso-9075")`
 - `.product(name: "ISO 9075 Test Support", package: "iso-9075")`
 
@@ -60,10 +60,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `ISO.9075.Failure` (enum)
 - `ISO.9075.Reader` (protocol)
 - `ISO.9075.Row` (protocol)
+- `ISO.9075.Transaction` (enum)
 
 ### ISO_9075_Information_Schema
 
 - `ISO.9075.Schema` (struct)
 - `ISO.9075.Schema.Column` (struct)
 - `ISO.9075.Schema.Table` (struct)
-- `ISO.9075.Transaction` (enum)
