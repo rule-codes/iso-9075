@@ -35,6 +35,11 @@ import Testing
         #expect(schema.description == "TABLE \"apps\"\n  \"id\" TEXT NOT NULL\n  \"note\" TEXT\n  \"odd\"\"name\" UNKNOWN\n")
     }
 
+    @Test func `a table alone prints without the line ending a schema adds`() {
+        let id = ISO.`9075`.Schema.Column(name: "id", kind: .text, nullable: false)
+        #expect(ISO.`9075`.Schema.Table(name: "apps", columns: [id]).description == "TABLE \"apps\"\n  \"id\" TEXT NOT NULL")
+    }
+
     @Test func `tables are printed one after another, and no table is one empty line`() {
         let tables = ["b", "a"].map { ISO.`9075`.Schema.Table(name: $0, columns: []) }
         #expect(ISO.`9075`.Schema(tables: tables).description == "TABLE \"a\"\nTABLE \"b\"\n")
