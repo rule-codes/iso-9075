@@ -25,7 +25,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/time", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4122", branch: "main"),
-        .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
     ],
@@ -37,7 +37,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Time", package: "time"),
                 .product(name: "IETF RFC 4122", package: "ietf-rfc-4122"),
-                .product(name: "ISO 8601", package: "iso-8601"),
+                .product(name: "ISO 8601-1", package: "iso-8601-1"),
                 .product(name: "Ordinal", package: "ordinal"),
             ]
         ),
