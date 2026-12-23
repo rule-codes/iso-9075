@@ -82,6 +82,37 @@
                 #expect(try connection.fetchOne(fragment) { row throws(ISO.`9075`.Error) in try row.value(at: 0) } == .text("Groceries"))
             }
 
+            @Test func `a connection without its own row by row read visits what it fetches, until the body stops`() throws {
+                var titles: [ISO.`9075`.Value] = []
+                try connection.fetchEach(fragment) { row throws(ISO.`9075`.Error) in
+                    try row.value(at: 0)
+                } body: { title in
+                    titles.append(title)
+                    return .stop
+                }
+                #expect(titles == [.text("Groceries")])
+            }
+
+            @Test func `an error the body throws reaches the caller as the body's own`() {
+                #expect(throws: ISO.`9075`.Failure<Refusal>.body(Refusal())) {
+                    try connection.fetchEach(fragment) { _ throws(ISO.`9075`.Error) in
+                        0
+                    } body: { _ throws(Refusal) in
+                        throw Refusal()
+                    }
+                }
+            }
+
+            @Test func `an error of the read is the database's`() {
+                #expect(throws: ISO.`9075`.Failure<Refusal>.database(.decoding("no column named body"))) {
+                    try connection.fetchEach(fragment) { row throws(ISO.`9075`.Error) in
+                        try row.value(named: "body")
+                    } body: { _ throws(Refusal) in
+                        .proceed
+                    }
+                }
+            }
+
             @Test func `a missing column is a decoding error`() throws {
                 #expect(throws: ISO.`9075`.Error.decoding("no column named body")) {
                     try connection.fetchAll(fragment) { row throws(ISO.`9075`.Error) in try row.value(named: "body") }

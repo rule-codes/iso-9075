@@ -19,6 +19,12 @@
                 _ statement: Rendering,
                 decode: (Row) throws(ISO.`9075`.Error) -> Value
             ) throws(ISO.`9075`.Error) -> Value?
+
+            func fetchEach<Value, Thrown: Swift::Error>(
+                _ statement: Rendering,
+                decode: (Row) throws(ISO.`9075`.Error) -> Value,
+                body: (Value) throws(Thrown) -> ISO.`9075`.Iteration
+            ) throws(ISO.`9075`.Failure<Thrown>)
         }
     }
 
@@ -28,6 +34,26 @@
             decode: (Row) throws(ISO.`9075`.Error) -> Value
         ) throws(ISO.`9075`.Error) -> Value? {
             try fetchAll(statement, decode: decode).first
+        }
+
+        public func fetchEach<Value, Thrown: Swift::Error>(
+            _ statement: ISO.`9075`.Rendering,
+            decode: (Row) throws(ISO.`9075`.Error) -> Value,
+            body: (Value) throws(Thrown) -> ISO.`9075`.Iteration
+        ) throws(ISO.`9075`.Failure<Thrown>) {
+            let values: [Value]
+            do throws(ISO.`9075`.Error) {
+                values = try fetchAll(statement, decode: decode)
+            } catch {
+                throw .database(error)
+            }
+            for value in values {
+                do throws(Thrown) {
+                    if try body(value) == .stop { return }
+                } catch {
+                    throw .body(error)
+                }
+            }
         }
     }
 
@@ -56,6 +82,20 @@
             decode: (Row) throws(ISO.`9075`.Error) -> Value
         ) throws(ISO.`9075`.Error) -> Value? {
             try fetchOne(rendering(fragment), decode: decode)
+        }
+
+        public func fetchEach<Value, Thrown: Swift::Error>(
+            _ fragment: ISO.`9075`.Fragment,
+            decode: (Row) throws(ISO.`9075`.Error) -> Value,
+            body: (Value) throws(Thrown) -> ISO.`9075`.Iteration
+        ) throws(ISO.`9075`.Failure<Thrown>) {
+            let rendered: ISO.`9075`.Rendering
+            do throws(ISO.`9075`.Error) {
+                rendered = try rendering(fragment)
+            } catch {
+                throw .database(error)
+            }
+            try fetchEach(rendered, decode: decode, body: body)
         }
     }
 #endif
