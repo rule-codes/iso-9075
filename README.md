@@ -1,10 +1,12 @@
 # iso-9075
 
+An independent implementation of ISO 9075. Not affiliated with, endorsed by or certified by ISO.
+
 Use this package when you write a Swift package for a part of ISO 9075, the SQL standard, and need the shared namespace to put it in.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
